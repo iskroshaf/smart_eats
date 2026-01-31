@@ -1,0 +1,501 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+
+    <style>
+        .orr_container {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .oor_col1 {
+            width: 50%;
+            height: 100%;
+        }
+
+        .oor_col1 img {
+            height: 100vh;
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <style>
+        .oor_col2 {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .oor_col2 form {
+            border-radius: 15px;
+            /* background-color: #f5f5f5; */
+            display: flex;
+            flex-direction: column;
+            /* width: 375px; */
+            width: 70%;
+            min-width: 375px;
+            padding: 50px;
+
+        }
+
+        .form_info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .oor_input {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .oor_input textarea,
+        .oor_input select,
+        .oor_input input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .oor_double_input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .oor_double_input input {
+            width: 50%;
+        }
+
+        .oor_input select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .oor_input input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .oor_input_image {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            justify-content: space-between;
+            border-radius: 3px;
+        }
+
+        .oor_label_input {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .oor_label_input input {
+            display: none;
+        }
+
+        .oor_label_input label {
+            text-align: center;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            margin: 10px 0px;
+            transition: 0.2s;
+            background-color: #cccccc49;
+            width: 100px;
+        }
+
+        .oor_label_input label:hover {
+            background-color: #cccccc9a;
+        }
+
+        .oor_input_image input {
+            border: none;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .oor_input_image img {
+            border-radius: 5px;
+            width: 175px;
+            max-height: 125px;
+            min-height: 125px;
+            object-fit: cover;
+        }
+
+        .oor_button {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .oor_button input {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_button input:hover {
+            background-color: #fe4949c4;
+        }
+
+        .oor_input_radio {
+            width: 50%;
+            display: flex;
+            gap: 7.5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .oor_input_radio input {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            align-items: center;
+            display: flex;
+            width: 17.5px;
+            height: 17.5px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            outline: none;
+            padding: 0px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .oor_input_radio input:checked {
+            background-color: rgba(255, 0, 0, 0.75);
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio input:focus {
+            outline: none;
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio label {
+            margin-right: 5px;
+            /* Adjust the margin as needed */
+        }
+    </style>
+
+    <style>
+        .rememberM_ {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            margin: 10px;
+        }
+
+        .rememberM_ a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+            margin-left: 3px;
+        }
+
+        .rememberM_ a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+
+        .rememberM_ input[type="checkbox"] {
+            margin-left: 7.5px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            width: 17.5px;
+            height: 17.5px;
+            border-radius: 30px;
+        }
+
+        .rememberM_ input[type="checkbox"]:checked {
+            background-color: #FE4A49;
+            border: 2px solid #ccc;
+        }
+
+        .oor_sign_in {
+            margin-left: 10px;
+        }
+
+        .oor_sign_in a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+        }
+
+        .oor_sign_in a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+
+        .forgotP_rememberM {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .forgotP_rememberM a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+        }
+
+        .forgotP_rememberM a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+    </style>
+
+    <style>
+        .homepage_ {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 1;
+        }
+
+        .homepage_ a {
+            /* text-decoration: none; */
+            font-size: 14px;
+            color: #1f3044bb;
+            /* font-weight: bold; */
+            transition: 0.05s;
+        }
+
+        .homepage_ a:hover {
+            text-decoration: none;
+        }
+
+        .powered_company {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1;
+        }
+
+        .powered_company img {
+            width: 50px;
+        }
+
+        .powered_company span {
+            font-weight: bold;
+            font-size: 12px;
+            color: #66666666;
+        }
+
+        .messages {
+            position: absolute;
+            top: 25px;
+            right: 300px;
+        }
+
+        .error_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 400px;
+            border-radius: 5px;
+            border: 1px solid #d9534f;
+            background-color: #f2dede;
+            padding: 10px 15px;
+            color: #d9534f;
+        }
+
+        .success_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 400px;
+            border: 1px solid #007c00;
+            background-color: #ceddce;
+            padding: 10px 15px;
+            color: #007c00;
+        }
+
+        .success {
+            margin: 10px;
+        }
+
+        #messages {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+
+</head>
+
+<div class="orr_container">
+    {% if messages and page == 'restaurantRegister' %}
+    <ul id="messages" class="messages">
+        {% for message in messages %}
+        <br>
+        <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+            {% if message.tags == 'error' %}
+            <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+            {% else %}
+            <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="homepage_">
+        <!-- <a href="{{request.META.HTTP_REFERER}}">Back</a> -->
+        <a href="{% url 'ownerListRestaurant' %}">Back</a>
+
+    </div>
+
+    <div class="oor_col1">
+        <img src="/static/img/bgRest1.webp" alt="restaurant background">
+    </div>
+
+    <div class="oor_col2">
+        <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form_info">
+                <p style="font-weight: bold; font-size: 18px;">
+                    Register to Restaurant Smart Eats
+                </p>
+                <p style="color: #6666668a;">
+                    To create your account, please sign up with your username or email address and choose a
+                    password.
+                </p>
+            </div>
+
+            <div class="oor_input">
+                <div class="oor_double_input">
+                    {{ rest_form.restaurant_name }}
+                    {{ rest_form.restaurant_phone_number }}
+                </div>
+                {{ rest_form.restaurant_state }}
+
+                <div class="oor_double_input">
+                    {{ rest_form.street1 }}
+                    {{ rest_form.street2 }}
+                </div>
+                <div class="oor_double_input">
+                    {{ rest_form.city }}
+                    {{ rest_form.zip_code }}
+                </div>
+                <div class="oor_input_image">
+                    <div class="oor_label_input">
+                        <span>Restaurant Logo</span>
+                        <label class="custom-file-input-label" for="id_photo">Select Image</label>
+                        <input type="file" id="id_photo" name="restaurant_logo" accept=".jpg, .jpeg, .png">
+                    </div>
+                    <img id="image-preview" src="{{ photo_url }}">
+                </div>
+                <div class="oor_input_image">
+                    <div class="oor_label_input">
+                        <span>Restaurant Background</span>
+                        <label class="custom-file-input-label" for="id_photo2">Select Image</label>
+                        <input type="file" id="id_photo2" name="restaurant_bg_photo" accept=".jpg, .jpeg, .png">
+                    </div>
+                    <img id="image-preview2" src="{{ photo_url }}">
+                </div>
+                <script>
+                    // preview the insert image
+                    document.querySelector('#id_photo').addEventListener('change', function () {
+                        const preview = document.querySelector('#image-preview');
+                        preview.src = URL.createObjectURL(this.files[0]);
+                    });
+                </script>
+                <script>
+                    // preview the insert image
+                    document.querySelector('#id_photo2').addEventListener('change', function () {
+                        const preview = document.querySelector('#image-preview2');
+                        preview.src = URL.createObjectURL(this.files[0]);
+                    });
+                </script>
+                <div class="oor_double_input">
+                    {{ rest_form.restaurant_cuisine_type }}
+                    <div class="oor_input_radio">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <label for="radio_option1">Halal</label>
+                            <input type="radio" name="restaurant_halal_status" value="H">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <label for="radio_option2">Non Halal</label>
+                            <input type="radio" name="restaurant_halal_status" value="N">
+                        </div>
+                    </div>
+                </div>
+                {{ rest_form.restaurant_delivery_fee }}
+
+            </div>
+            <!-- <div class="rememberM_">
+                <span>I agree to the<a href="">Terms of User</a></span>
+                <input type="checkbox" name="remember_me">
+            </div>
+
+
+            <div class="oor_sign_in">
+                <a href="{% url 'ownerListRestaurant' %}">Registered Restaurant</a>
+            </div> -->
+
+            <div class="oor_button">
+                <input id="submitButton" type="submit" value="Sing Up">
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+    function hideMessageContainer() {
+        var messageContainer = document.getElementById('messages');
+        if (messageContainer) {
+            setTimeout(function () {
+                messageContainer.style.opacity = '0';
+            }, 3000);
+        }
+    }
+    window.onload = hideMessageContainer;
+</script>
+
+<div class="powered_company">
+    <span>
+        Powered by
+    </span>
+    <img src="/static/img/smartEatsLogo2.png" alt="Company Logo">
+</div>
+{% endblock content %}

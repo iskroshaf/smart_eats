@@ -1,0 +1,12 @@
+.vscode/
+.idea/
+myenv/
+__pycache__/
+db.sqlite3
+media/
+
+.env
+.env.*
+
+*.log
+*.pyc

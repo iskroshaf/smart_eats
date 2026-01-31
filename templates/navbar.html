@@ -1,0 +1,217 @@
+<!-- navbar.html -->
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        * {
+            font-family: Arial;
+            margin: 0px;
+            padding: 0px;
+            list-style-type: none;
+
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #666666;
+            font-size: 14px;
+            overflow-x: hidden;
+        }
+
+        a {
+            font-size: 14px;
+        }
+    </style>
+    <style>
+        .navbar {
+            padding: 10px 0px;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+            background-color: #ffffff;
+        }
+
+        .navbar a {
+            color: #666666;
+        }
+
+        .navbar_brand {
+            font-size: 18px;
+            color: #1f3044bb;
+            margin-right: 50px;
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 75px;
+            height: 25px;
+            color: black;
+            transition: 0.1s;
+        }
+
+        .navbar-toggler {
+            border: 1px solid grey;
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .navbar-toggler:hover {
+            border: 1px solid rgba(128, 128, 128, 0.521);
+        }
+
+        .navbar-collapse {
+            text-align: center;
+        }
+
+        .nav-link {
+            color: black;
+            transition: 0.2s;
+            font-size: 14px;
+            margin: 0px 5px;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            margin-right: 2.5px;
+            color: #666666;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link i:hover {
+            color: rgb(255, 0, 0);
+        }
+
+        .user_avatar {
+            /* border: 1px solid #ccc; */
+            /* background-color: #cccccc3d; */
+            text-transform: none;
+            border-radius: 30px;
+            padding-left: 12.5px;
+            font-size: 14px;
+            /* text-transform: uppercase; */
+            gap: 15px;
+            cursor: pointer;
+            /* margin-left: 20px; */
+        }
+
+        .user_avatar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #666666;
+            gap: 7.5px;
+        }
+
+        .user_avatar img {
+            margin: 1px;
+            width: 30px;
+            height: 30px;
+            border-radius: 30px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar_brand" href="#">
+            Smart Eats
+        </a>
+        <div style="display: flex; gap: 15px;">
+            {% if request.user.is_authenticated %}
+            <ul class="navbar-nav">
+                <li class="nav-item user_avatar">
+                    <a href="#">
+                        <span>{{ user.username }}</span>
+                        <img src="{{ request.user.photo_avatar.url }}" alt="user avatar">
+                    </a>
+                </li>
+            </ul>
+            {% endif %}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            {% if request.user.is_authenticated %}
+            <hr>
+            <ul class="navbar-nav">
+                {% if request.user.role == 'C' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'homepage' %}">Homepage</a>
+                </li>
+                {% endif %}
+
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-globe language-icon"></i>
+                        EN | BM
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">About Us</a>
+                </li> -->
+            </ul>
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link" type="button" id="logoutButton">Logout</a>
+                    {% include 'smart_eats_app/logoutConfirmation.html' %}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'userProfile' %}">Profile</a>
+                </li>
+                {% if request.user.role == 'C' %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customerOrderHistory' %}">Order</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customerAddress' %}">Address</a>
+                </li>
+                {% endif %}
+
+            </ul>
+
+            {% else %}
+
+            <!-- <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-globe language-icon"></i>
+                        EN | BM
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">About Us</a>
+                </li>
+            </ul> -->
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customerRegister' %}">Sign Up</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customerLogin' %}">Login</a>
+                </li>
+
+            </ul>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+{% endblock %}

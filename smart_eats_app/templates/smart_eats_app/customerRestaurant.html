@@ -1,0 +1,546 @@
+<!-- customerRestaurant.html -->
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+
+    <style>
+        .container_ {
+            margin: 25px 0px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .h_line {
+            width: 95%;
+            height: 1px;
+            background-color: #ccc;
+            margin: 0 auto;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+    <style>
+        .row_1 {
+            /* background-color: #f5f5f5; */
+            /* padding: 10px; */
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .row1_col1 form {
+            border: 1px solid #ccc;
+            background-color: white;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border-radius: 3px;
+        }
+
+        .row1_col1 form:focus-within {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .row1_col1 button {
+            border: none;
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        .row1_col1 form i {
+            background-color: #FE4A49;
+            cursor: pointer;
+            color: white;
+            padding: 10px 20px;
+            margin: 3px;
+            border-radius: 3px;
+            transition: 0.1s;
+        }
+
+        .row1_col1 form input {
+            width: 100%;
+            height: 30px;
+            padding: 0px 10px;
+            border: none;
+            outline: none;
+            margin-right: 3px;
+        }
+
+        .row1_col2 {
+            display: flex;
+            justify-content: right;
+            align-items: center;
+            gap: 10px;
+            color: #666666;
+        }
+
+        .form_select {
+            min-width: 100px;
+            width: 55%;
+            height: 100%;
+            background-color: white;
+            color: #666666;
+            outline: none;
+            border: 1px solid #ccc;
+            padding: 0px 10px;
+            border-radius: 3px;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .form_select:hover {
+            border: 1px solid #969696;
+        }
+
+        .form_select:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .form_select option {
+            color: #666666;
+            border: 1px solid #ccc;
+        }
+    </style>
+    <style>
+        .row_2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .restaurant_ {
+            border-radius: 15px 15px 15px 15px;
+            /* border: 1px solid #ccc; */
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ccc;
+            height: 285px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .restaurant_ a {
+            text-decoration: none;
+            color: #666666;
+        }
+
+
+        .restaurant_bg_photo img {
+            border-radius: 15px 15px 0px 0px;
+            object-fit: cover;
+            height: 175px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .restaurant_:hover .restaurant_bg_photo img {
+            transform: scale(1.05);
+        }
+
+        .restaurant_info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 15px;
+        }
+
+        .name_rate_info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .name_rate_info span:nth-child(1) {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .name_rate_info span:nth-child(2) i {
+            color: rgb(255, 115, 0);
+            margin-right: 7.5px;
+        }
+
+        .food_cuisine {
+            font-size: 13px;
+            color: #666666b4;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delivery_ {
+            font-weight: bold;
+            color: #666666b4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+
+    <style>
+        #goToTopBtn {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            font-weight: bold;
+            font-size: 15px;
+            /* background-color:#66666654; */
+            color: rgb(184, 184, 184);
+            border-radius: 30px;
+            padding: 12.5px;
+            border: 1px solid #ccc;
+            transition: 0.2s;
+        }
+
+        #goToTopBtn:hover {
+            background-color: #a3a3a3a4;
+            color: white;
+        }
+    </style>
+
+    <style>
+        .modal_cr {
+            background-color: rgba(0, 0, 0, 0.185);
+        }
+
+        .modal_content_cr {
+            color: #666666;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            font-size: 14px;
+            border-radius: 5px;
+            background-color: rgb(255, 255, 255);
+            width: 50%;
+            padding: 50px;
+            text-align: center;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .input_ {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .input_ input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .input_ select {
+            cursor: pointer;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            align-items: center;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .input_ input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        input[type="submit"] {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            border-color: white;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: 0.075s;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #fe4949c4;
+        }
+
+        .warning_ {
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .messages {
+            position: absolute;
+            top: 142.5px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .error_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 375px;
+            border-radius: 5px;
+            border: 1px solid #d9534f;
+            background-color: #f2dede;
+            padding: 10px 15px;
+            color: #d9534f;
+        }
+
+        .success_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 400px;
+            border: 1px solid #007c00;
+            background-color: #ceddce;
+            padding: 10px 15px;
+            color: #007c00;
+        }
+
+        #messages {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<div>
+    {% include 'navbar.html' %}
+</div>
+
+{% if not user.customer.street1 or not user.customer.street2 or not user.customer.city or not user.customer.state or not user.customer.zip_code %}
+<div id="addressModal" class="modal modal_cr">
+    <div class="modal_content_cr">
+
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div style="display: flex; justify-content: space-between;text-align: left;">
+                <span style="font-size: 18px;font-weight: bold;">
+                    Address
+                    <div class="warning_">
+                        Please state your address before continue.
+                    </div>
+                </span>
+
+            </div>
+            <br>
+            <div class="input_">
+                {{ form.street1 }}
+                {{ form.street2 }}
+                {{ form.city }}
+                {{ form.state }}
+                {{ form.zip_code }}
+            </div>
+
+            <input type="submit" value="Save">
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('addressModal').style.display = 'block';
+</script>
+
+{% endif %}
+
+<div class="container container_">
+    {% if messages and page == 'customerDisplayRestaurant' %}
+    <ul id="messages" class="messages">
+        {% for message in messages %}
+        <br>
+        <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+            {% if message.tags == 'error' %}
+            <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+            {% else %}
+            <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="row_1">
+        <div class="col-md-8 row1_col1">
+            <form method="GET" action="">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+                <input type="text" name="query" placeholder="Search for restaurant">
+            </form>
+        </div>
+        <div class="col-md-4 row1_col2">
+            <label>Sort by:</label>
+            <select class="form_select">
+                <option selected>Relevance</option>
+                <option value="1">Halal Status</option>
+                <option value="2">Top Rated</option>
+            </select>
+        </div>
+    </div>
+
+    <div style="height: 25px;">
+        {% if request.GET.query %}
+        Query for '<span style="color: orangered;">{{query}}</span>'
+        {% endif %}
+    </div>
+
+    <hr class="h_line">
+
+
+    <span style="font-weight: bold;font-size: 18px;">
+        {{total_open_restaurant}} Open Restaurant
+    </span>
+
+
+
+    <div class="row_2">
+        {% for open_restaurant in open_restaurants %}
+
+        <div class="restaurant_">
+            <a href="{% url 'customerMenu' open_restaurant.restaurant_id %}">
+                <div class="restaurant_bg_photo">
+                    <img src="{{ open_restaurant.restaurant_bg_photo.url }}" alt="restaurant bg">
+                </div>
+                <div class="restaurant_info">
+                    <div class="name_rate_info">
+                        <span>{{open_restaurant.restaurant_name}}</span>
+                        <span><i class="fas fa-fire"></i>{{open_restaurant.restaurant_rating}} / 5.0</span>
+                    </div>
+                    <div class="food_cuisine">
+                        <i class="fas fa-utensils"></i>
+                        <span>&bull;</span>
+                        <div class="halal_status">
+                            {% if open_restaurant.restaurant_halal_status == 'H' %}
+                            <span>Halal</span>
+                            {% elif open_restaurant.restaurant_halal_status == 'N' %}
+                            <span>Not Halal</span>
+                            {% else %}
+                            <span>Unknown</span>
+                            {% endif %}
+                        </div>
+                        <span>&bull;</span>
+                        <span>{{ open_restaurant.restaurant_cuisine_type}}</span>
+                    </div>
+                    <div class="delivery_">
+                        <div>
+                            <span><i class="fas fa-motorcycle"></i></span>
+                            <span>{{open_restaurant.restaurant_delivery_fee}}</span>
+                        </div>
+                        <span
+                            style="color: #ffffff; font-weight: bold; font-size: 11px;background-color: green;padding:2px 5px;border-radius: 5px;width: 50px;text-align: center;">
+                            Open
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+
+
+    <span style="font-weight: bold;font-size: 18px;">
+        {{total_close_restaurant}} Close Restaurant
+    </span>
+
+
+    <div class="row_2">
+        {% for close_restaurant in close_restaurants %}
+
+        <div class=" restaurant_">
+            <a href="{% url 'customerMenu' close_restaurant.restaurant_id %}">
+                <div class="restaurant_bg_photo">
+                    <img style="opacity: 50%;" src="{{ close_restaurant.restaurant_bg_photo.url }}" alt="restaurant bg">
+                </div>
+                <div class="restaurant_info">
+                    <div class="name_rate_info">
+                        <span>{{close_restaurant.restaurant_name}}</span>
+                        <span><i class="fas fa-fire"></i>{{close_restaurant.restaurant_rating}} / 5.0</span>
+                    </div>
+                    <div class="food_cuisine">
+                        <i class="fas fa-utensils"></i>
+                        <span>&bull;</span>
+                        <div class="halal_status">
+                            {% if close_restaurant.restaurant_halal_status == 'H' %}
+                            <span>Halal</span>
+                            {% elif close_restaurant.restaurant_halal_status == 'N' %}
+                            <span>Not Halal</span>
+                            {% else %}
+                            <span>Unknown</span>
+                            {% endif %}
+                        </div>
+                        <span>&bull;</span>
+                        <span>{{ close_restaurant.restaurant_cuisine_type}}</span>
+                    </div>
+                    <div class="delivery_">
+                        <div>
+                            <span><i class="fas fa-motorcycle"></i></span>
+                            <span>{{close_restaurant.restaurant_delivery_fee}}</span>
+                        </div>
+                        <span
+                            style="color: #666666; font-weight: bold; font-size: 11px;background-color: rgb(255, 230, 0);padding:2px 5px;border-radius: 5px;width: 50px;text-align: center;">
+                            Close
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function goToTop() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+
+    window.onscroll = function () {
+        showHideGoToTopButton();
+    };
+
+    function showHideGoToTopButton() {
+        var scrollToTopButton = document.getElementById("goToTopBtn");
+
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            scrollToTopButton.style.display = "block";
+        } else {
+            scrollToTopButton.style.display = "none";
+        }
+    }
+</script>
+
+
+<script>
+    function hideMessageContainer() {
+        var messageContainer = document.getElementById('messages');
+        if (messageContainer) {
+            setTimeout(function () {
+                messageContainer.style.opacity = '0';
+            }, 3000);
+        }
+    }
+    window.onload = hideMessageContainer;
+</script>
+
+{% endblock content %}

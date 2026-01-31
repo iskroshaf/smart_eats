@@ -1,0 +1,561 @@
+<!-- ownerDashboardRestaurant.html -->
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .h_line {
+            width: 100%;
+            height: 1px;
+            background-color: #ccc;
+            margin: 0 auto;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        .odr_content {
+            flex-grow: 1;
+            display: flex;
+            height: 100%;
+        }
+
+        .odr_topbar {
+            height: 7.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .odr_topbar a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #666666;
+            transition: 0.2s;
+        }
+
+        .odr_topbar a:hover {
+            color: #FF0000;
+        }
+
+        .ommi_title a {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .odr_topbar a:hover {
+            color: #666666;
+        }
+
+        .odr_main_content {
+            /* background-color: #ffffff; */
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            height: 90%;
+            border-radius: 5px;
+        }
+
+        .opmi_insc {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 50px;
+            width: 70%
+        }
+
+        .odr_form {
+            background-color: #ffffff;
+            border-radius: 5px;
+            padding: 50px;
+            /* box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2); */
+            width: 75%;
+        }
+
+        .odr_form form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .odr_form textarea,
+        .odr_form select,
+        .odr_form input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .odr_form textarea:focus,
+        .odr_form select:focus,
+        .odr_form input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .oor_double_input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .oor_double_input input {
+            width: 50%;
+        }
+
+        .oor_input_image {
+            color: #666666;
+            font-size: 14px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            justify-content: space-between;
+            border-radius: 3px;
+            width: 50%;
+        }
+
+        .oor_input_image input {
+            border: none;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .oor_input_image img {
+            border-radius: 5px;
+            width: 175px;
+            max-height: 125px;
+            min-height: 125px;
+            object-fit: cover;
+        }
+
+        .oor_label_input {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .oor_label_input input {
+            display: none;
+        }
+
+        .oor_label_input label {
+            text-align: center;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            margin: 10px 0px;
+            transition: 0.2s;
+            background-color: #cccccc49;
+            width: 100px;
+        }
+
+        .oor_label_input label:hover {
+            background-color: #cccccc9a;
+        }
+
+        .oor_button {
+            margin-top: 10px;
+            font-size: 14px;
+            display: flex;
+            flex-grow: 1;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .oor_button input {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            border: none;
+            color: white;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_input_radio {
+            width: 50%;
+            display: flex;
+            gap: 7.5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .oor_input_radio input {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            align-items: center;
+            display: flex;
+            width: 17.5px;
+            height: 17.5px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            outline: none;
+            padding: 0px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .oor_input_radio input:checked {
+            background-color: rgba(255, 0, 0, 0.75);
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio input:focus {
+            outline: none;
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio label {
+            margin-right: 5px;
+            /* Adjust the margin as needed */
+        }
+
+        .oor_button a {
+            background-color: #cccccc9a;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 3px;
+            padding: 10px;
+            color: #666666;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_button a:hover {
+            background-color: #cccccc49;
+        }
+
+        .oor_button input:hover {
+            background-color: #fe4949c4;
+        }
+
+        .oor_button input:focus {
+            border: none;
+            outline: none;
+        }
+    </style>
+    <style>
+        .ouo_image img {
+            border-radius: 5px;
+            margin: 2.5px;
+            object-fit: cover;
+            height: 60px;
+            width: 60px;
+        }
+
+        .ouo_order_item {
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            color: #666666;
+            background-color: #ffffff;
+            padding-right: 15px;
+            /* box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2); */
+        }
+
+        .cc_row2 {
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+            color: #666666;
+            width: 40%;
+        }
+
+        .ouo_main_order_item {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .ouo_col_1 {
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            /* border: 1px solid #ccc; */
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            font-size: 14px;
+            color: #666666;
+            padding: 35px 0px;
+            border-radius: 5px;
+            width: 280px;
+        }
+
+        .customer_avatar img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .ouo_request {
+            display: flex;
+            justify-content: space-between;
+            color: #666666;
+            font-size: 14px;
+            align-items: end;
+        }
+
+        .request_text {
+            /* border: 1px solid #ccc; */
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+            background-color: rgba(244, 255, 83, 0.507);
+            border-radius: 5px;
+            padding: 15px;
+            width: 40%;
+            height: 150px;
+            font-size: 13px;
+
+        }
+
+        .button_payment label {
+            width: 207.5px;
+        }
+
+        .button_payment form button {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            flex-grow: 1;
+            transition: 0.075s;
+        }
+
+        .button_payment form button:hover {
+            background-color: #fe4949c4;
+        }
+
+
+        .button_payment form button:disabled {
+            background-color: #cccccc;
+            color: #666666;
+        }
+    </style>
+</head>
+
+<div class="odr_container">
+    {% include 'sidebar.html' %}
+    <div class="container">
+        <div class="odr_topbar">
+            <span class="ommi_title">
+                <!-- <a href="">
+                    Update Order
+                </a> -->
+            </span>
+            <div class="odr_topbar_link">
+                <a href="{% url 'ownerListRestaurant' %}">My restaurant</a>
+            </div>
+        </div>
+        <div class="odr_main_content">
+            <div class="odr_form">
+                <div style="font-size: 14px;color: #666666; font-weight: bold;margin-bottom: 25px;">
+                    <span style="text-transform: uppercase;">
+                        {{ order.order_id }}
+                    </span>
+                </div>
+                <div class="ouo_main_order_item">
+                    <div class="cc_row2">
+                        {% for order_item in order_items %}
+                        <div class="ouo_order_item">
+                            <div style="display: flex;align-items: center;gap: 15px;">
+                                <div class="ouo_image">
+                                    <img src="{{ order_item.menu.menu_photo.url }}" alt="">
+                                </div>
+                                <div style="width: 200px;">
+                                    {{ order_item.menu.menu_name }}
+                                </div>
+                            </div>
+
+                            <div>
+                                {{ order_item.quantity_ordered }}x
+                            </div>
+                        </div>
+                        <div class="h_line"></div>
+                        {% endfor %}
+                    </div>
+                    <div class="ouo_col_1">
+                        <div class="customer_avatar">
+                            <img src="{{ order.customer.photo_avatar.url }}" alt="">
+                        </div>
+                        <div style="display: flex;flex-direction: column;gap: 7.5px;">
+                            <div style="display: flex;">
+                                <label style="width: 80px; ">
+                                    Username
+                                </label>
+                                <span style="margin-left: 25px;">
+                                    {{ order.customer.username }}
+                                </span>
+                            </div>
+                            <div style="display: flex;">
+                                <label style="width: 80px;">
+                                    Phone No
+                                </label>
+                                <span style="margin-left: 25px;">
+                                    {{ order.customer.phone_number }}
+                                </span>
+                            </div>
+                            <div style="display: flex;">
+                                <label style="width: 80px; " for="">Address</label>
+                                <span style="margin-left: 25px; display: flex;flex-direction: column;">
+                                    <span>
+                                        {{ order.customer.street1 }}
+                                        {{ order.customer.street2 }}
+                                    </span>
+                                    <span>
+                                        {{ order.customer.city }}
+                                    </span>
+                                    <span>
+                                        {{ order.customer.state }}
+                                    </span>
+                                    <span>
+                                        {{ order.customer.zip_code }}
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="ouo_request">
+                    <div class="request_text">
+                        <i style="color: #FE4A49;" class="fas fa-thumbtack">
+                            <label style="font-weight: normal;color: #666666;margin-left: 5px;" for="">Request from Customer</label>
+                        </i>
+                        <div>
+                            '{{ order.order_note }}'
+                        </div>
+                    </div>
+                    <div class="button_payment">
+                        <div>
+                            <label for="">Payment ID</label>
+                            <span style="text-transform: uppercase;color: darkblue;">
+                                {{ payment.payment_id }}
+                            </span>
+                        </div>
+                        <div>
+                            <label for="">Payment Method</label>
+                            <span style="color: darkblue;">
+                                {{ payment.get_payment_method_display }}
+                            </span>
+                        </div>
+                        <div>
+                            <label for="">Amount Paid</label>
+                            <span style="color: #007c00;">
+                                RM
+                                {{ payment.amount_paid }}
+                            </span>
+                        </div>
+                        <br>
+                        {% if total_available_riders > 0 and order.order_status == 'P' %}
+                        <form action="{% url 'ownerUpdateOrderStatus' restaurant_id order_id %}" method="POST">
+                            {% csrf_token %}
+                            <button style="cursor: pointer;" type="submit">Process Order</button>
+                        </form>
+                        {% elif total_available_riders == 0 and order.order_status == 'P'  %}
+                        <form>
+                            <span style="color: red;">
+                                Waiting for available rider
+                            </span>
+                            <button type="submit" disabled>In Process</button>
+                        </form>
+                        {% elif order.order_status == 'PR' %}
+                        <form>
+                            <button type="submit" disabled>In Process</button>
+                        </form>
+                        {% elif order.order_status == 'Dvy' %}
+                        <form>
+                            <button type="submit" disabled>Delivery</button>
+                        </form>
+                        {% elif order.order_status == 'Dvd' %}
+                        <form>
+                            <button type="submit" disabled>Delivered</button>
+                        </form>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+
+    <head>
+        <style>
+            .messages {
+                display: flex;
+                justify-content: center;
+            }
+
+            .error_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #d9534f;
+                background-color: #f2dede;
+                padding: 10px 15px;
+                color: #d9534f;
+            }
+
+            .success_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #007c00;
+                background-color: #ceddce;
+                padding: 10px 15px;
+                color: #007c00;
+            }
+
+            .success {
+                margin: 10px;
+            }
+
+            #messages {
+                transition: opacity 0.5s ease-in-out;
+            }
+        </style>
+    </head>
+
+    <script>
+        function hideMessageContainer() {
+            var messageContainer = document.getElementById('messages');
+            if (messageContainer) {
+                setTimeout(function () {
+                    messageContainer.style.opacity = '0';
+                    setTimeout(function () {
+                        messageContainer.style.display = 'none';
+                    }, 1000);
+                }, 7500);
+            }
+        }
+
+        window.onload = hideMessageContainer;
+    </script>
+</div>
+
+{% endblock content %}

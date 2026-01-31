@@ -1,0 +1,369 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        .n_body {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .n_container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+        }
+
+        .n_container form {
+            display: flex;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 5px;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .row_1 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column_1 {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 25px;
+            width: 50%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label {
+            text-align: right;
+            width: 20%;
+            margin-right: 25px;
+        }
+
+        .form-group span {
+            flex-grow: 1;
+        }
+
+        .form-group input {
+            color: #666666;
+            width: 100%;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .radio-options div {
+            display: flex;
+            flex-direction: row;
+            gap: 12.5px;
+        }
+
+        .radio-options div label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="radio"] {
+            display: flex;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 2px solid #ccc;
+            cursor: pointer;
+            border-radius: 30px;
+            padding: 7.5px;
+            margin-right: 10px;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #FE4A49;
+            border: 2px solid #ccc;
+            color: white;
+        }
+
+        input[type="radio"]:focus {
+            border: 2px solid #ccc;
+            outline: none;
+        }
+
+        select {
+            cursor: pointer;
+            color: #666666;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        select:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .birthdate-field {
+            flex-grow: 1;
+        }
+
+        .birthdate-field span {
+            display: flex;
+            gap: 5px;
+        }
+
+        .column_2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .column_2 .user_image {
+            margin-bottom: 10px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .column_2 input {
+            display: none;
+        }
+
+        .custom-file-input-label {
+            font-size: 14px;
+            border: 1px solid #ccc;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin: 10px 0px;
+            transition: 0.1s;
+            background-color: #cccccc49;
+        }
+
+        .custom-file-input-label:hover {
+            background-color: #cccccc9a;
+        }
+
+        .form-group button {
+            margin-top: 15px;
+            padding: 7.5px 25px;
+            border: none;
+            background-color: rgb(255, 0, 0);
+            color: white;
+            transition: 0.075s;
+            border-radius: 3px;
+        }
+
+        .form-group button:hover {
+            background-color: rgba(255, 0, 0, 0.5);
+        }
+    </style>
+    <style>
+        .homepage_ {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 1;
+        }
+
+        .homepage_ a {
+            /* text-decoration: none; */
+            font-size: 14px;
+            color: #1f3044bb;
+            /* font-weight: bold; */
+            transition: 0.05s;
+        }
+
+        .homepage_ a:hover {
+            text-decoration: none;
+        }
+
+        .powered_company {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.px;
+            position: absolute;
+            bottom: 25px;
+            left: 15px;
+            z-index: 1;
+        }
+
+        .powered_company img {
+            width: 75px;
+        }
+
+        .powered_company span {
+            display: none;
+            font-weight: bold;
+            font-size: 12px;
+            color: #66666666;
+        }
+
+        .messages {
+            position: absolute;
+            top: 70px;
+        }
+
+        .error_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 350px;
+            border: 1px solid #d9534f;
+            background-color: #f2dede;
+            padding: 10px 15px;
+            color: #d9534f;
+        }
+
+        .success_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 350px;
+            border: 1px solid #007c00;
+            background-color: #ceddce;
+            padding: 10px 15px;
+            color: #007c00;
+        }
+
+        .success {
+            margin: 10px;
+        }
+
+        #messages {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<div>
+    {% include 'navbar.html' %}
+</div>
+
+<div class="container n_container">
+    {% if messages and page == 'customerAddress' %}
+    <ul id="messages" class="messages">
+        {% for message in messages %}
+        <br>
+        <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+            {% if message.tags == 'error' %}
+            <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+            {% else %}
+            <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <script>
+        function hideMessageContainer() {
+            var messageContainer = document.getElementById('messages');
+            if (messageContainer) {
+                setTimeout(function () {
+                    messageContainer.style.opacity = '0';
+                    setTimeout(function () {
+                        messageContainer.style.display = 'none';
+                    }, 1000);
+                }, 7500);
+            }
+        }
+        window.onload = hideMessageContainer;
+    </script>
+    <div class="n_body">
+
+        <div class="row_1">
+            <span style="font-weight: bold;font-size: 18px;">My Address</span>
+            <span style="font-size: 15px;">Manage and protect your account</span>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="column_1">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="first_name">Street 1</label>
+                    <span>{{ form.street1 }}</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="first_name">Street 2</label>
+                    <span>{{ form.street2 }}</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="first_name">City</label>
+                    <span>{{ form.city }}</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="first_name">State</label>
+                    <span>{{ form.state }}</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="first_name">Postcode</label>
+                    <span>{{ form.zip_code }}</span>
+                </div>
+
+                <div class="form-group">
+                    <label></label>
+                    <span>
+                        <button type="submit" id="save-button">Save</button>
+                    </span>
+                </div>
+
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock content %}
+
+<head>
+    <script>
+        document.querySelector('#id_photo').addEventListener('change', function () {
+            const preview = document.querySelector('#image-preview');
+            preview.src = URL.createObjectURL(this.files[0]);
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const profileLink = document.getElementById("profile-link");
+            const currentURL = window.location.href;
+
+            if (currentURL.includes("/customerProfile")) {
+                profileLink.classList.add("active");
+            }
+        });
+    </script>
+</head>

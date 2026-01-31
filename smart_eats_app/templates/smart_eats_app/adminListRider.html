@@ -1,0 +1,403 @@
+<!-- ownerDashboardRestaurant.html -->
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .h_line {
+            width: 100%;
+            height: 1px;
+            background-color: #ccc;
+            margin: 0 auto;
+            margin-bottom: 50px;
+        }
+
+        .odr_content {
+            flex-grow: 1;
+            display: flex;
+            height: 100%;
+        }
+
+        .odr_topbar {
+            height: 7.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .odr_topbar a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #666666;
+            transition: 0.2s;
+        }
+
+        .odr_topbar a:hover {
+            color: #FF0000;
+        }
+
+        .ommi_title a {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .odr_topbar a:hover {
+            color: #666666;
+        }
+
+        .odr_main_content {
+            /* background-color: #ffffff; */
+            display: flex;
+            height: 80%;
+            border-radius: 5px;
+        }
+
+        .opmi_insc {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 50px;
+            width: 70%
+        }
+
+        .odr_form {
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .odr_form form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .odr_form textarea,
+        .odr_form select,
+        .odr_form input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .odr_form textarea:focus,
+        .odr_form select:focus,
+        .odr_form input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .oor_double_input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .oor_double_input input {
+            width: 50%;
+        }
+
+        .oor_input_image {
+            color: #666666;
+            font-size: 14px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            justify-content: space-between;
+            border-radius: 3px;
+            width: 50%;
+        }
+
+        .oor_input_image input {
+            border: none;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .oor_input_image img {
+            border-radius: 5px;
+            width: 175px;
+            max-height: 125px;
+            min-height: 125px;
+            object-fit: cover;
+        }
+
+        .oor_label_input {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .oor_label_input input {
+            display: none;
+        }
+
+        .oor_label_input label {
+            text-align: center;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            margin: 10px 0px;
+            transition: 0.2s;
+            background-color: #cccccc49;
+            width: 100px;
+        }
+
+        .oor_label_input label:hover {
+            background-color: #cccccc9a;
+        }
+
+        .oor_button {
+            margin-top: 10px;
+            font-size: 14px;
+            display: flex;
+            flex-grow: 1;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .oor_button input {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            border: none;
+            color: white;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_input_radio {
+            width: 50%;
+            display: flex;
+            gap: 7.5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .oor_input_radio input {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            align-items: center;
+            display: flex;
+            width: 17.5px;
+            height: 17.5px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            outline: none;
+            padding: 0px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .oor_input_radio input:checked {
+            background-color: rgba(255, 0, 0, 0.75);
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio input:focus {
+            outline: none;
+            border: 2px solid #ccc;
+        }
+
+        .oor_input_radio label {
+            margin-right: 5px;
+            /* Adjust the margin as needed */
+        }
+    </style>
+    <style>
+        .omr_list_order {
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .custom_order_list {
+            width: 100%;
+            
+        }
+
+        .custom_order_header {
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            background-color: #FE4A49;
+            color: #ffffff;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .header_item {
+            width: 100px;
+        }
+
+        .custom_order_item {
+            background-color: #ffffff;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            transition:  0.2s;
+            border: 1px solid #ffffff;
+            
+        }
+
+        .custom_order_item:hover {
+            border: 1px solid #ccc;
+        }
+
+        .item_data {
+            width: 100px;
+        }
+
+
+        .custom_order_link {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<div class="odr_container">
+    {% include 'adminSidebar.html' %}
+    <div class="container">
+        <div class="odr_topbar">
+            <span class="ommi_title">
+                <a href="">
+                    Rider
+                </a>
+            </span>
+            <div class="odr_topbar_link">
+                
+            </div>
+        </div>
+        <!-- <div style="height: 75px;">
+            {% if messages and page == 'ownerManageRestaurant' %}
+            <ul id="messages" class="messages">
+                {% for message in messages %}
+                <br>
+                <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+                    {% else %}
+                    <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div> -->
+        <div class="odr_main_content">
+            <div class="odr_form">
+
+                <div class="omr_list_order">
+                    <div class="omr_list_order_container">
+                        <div style="margin: 15px;">
+                            <!-- Pending Restaurant -->
+                        </div>
+
+                        <div class="custom_order_list">
+                            
+                            <div class="custom_order_header">
+                                <div class="header_item">Rider ID</div>
+                                <div class="header_item">Rider</div>
+                                <div class="header_item">Date Join</div>
+                                <div class="header_item">Phone Number</div>
+                                <div class="header_item">Status</div>
+                            </div>
+
+                            {% for rider in riders %}
+                            <a href="{% url 'adminUpdateRider' rider.rider_id %}"
+                                class="custom_order_link">
+                                <div class="custom_order_item">
+                                    <div style="text-transform: uppercase;" class="item_data">{{ rider.rider_id }}</div>
+                                    <div class="item_data">{{ rider.username }}</div>
+                                    <div class="item_data">{{ rider.date_joined|date:"d M Y" }}</div>
+                                    <div class="item_data">{{ rider.phone_number }}</div>
+                                    <div class="item_data {{ order.get_order_status_display }}">
+                                        {{ rider.get_status_display }}
+                                    </div>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+
+    <head>
+        <style>
+            .messages {
+                display: flex;
+                justify-content: center;
+            }
+
+            .error_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #d9534f;
+                background-color: #f2dede;
+                padding: 10px 15px;
+                color: #d9534f;
+            }
+
+            .success_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #007c00;
+                background-color: #ceddce;
+                padding: 10px 15px;
+                color: #007c00;
+            }
+
+            .success {
+                margin: 10px;
+            }
+
+            #messages {
+                transition: opacity 0.5s ease-in-out;
+            }
+        </style>
+    </head>
+
+    <script>
+        function hideMessageContainer() {
+            var messageContainer = document.getElementById('messages');
+            if (messageContainer) {
+                setTimeout(function () {
+                    messageContainer.style.opacity = '0';
+                    setTimeout(function () {
+                        messageContainer.style.display = 'none';
+                    }, 1000);
+                }, 7500);
+            }
+        }
+
+        window.onload = hideMessageContainer;
+    </script>
+</div>
+
+{% endblock content %}

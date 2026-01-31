@@ -1,0 +1,132 @@
+<!-- customerPayment.html -->
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <style>
+        .cc_row1 {
+            margin: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cp_container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cp_content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 85vh;
+        }
+
+        .cp_content form {
+            background-color: #ffffff;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .cp_content form input {
+            width: 100%;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .cp_content form button {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            border: none;
+            color: white;
+            flex-grow: 1;
+            transition: 0.2s;
+        }
+
+        .exp_date_cvv {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .exp_date_cvv input {
+            display: flex;
+            width: 50%;
+        }
+
+        .button_a {
+            display: flex;
+            gap: 10px;
+        }
+
+        .button_a button,.button_a a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            width: 50%;
+            background-color: #afafaf;
+            border-radius: 3px;
+            padding: 10px;
+            border: none;
+            color: white;
+            flex-grow: 1;
+            transition: 0.2s;
+        }
+
+        .button_a a:hover{
+            background-color: #afafafb0;
+        }
+
+        .button_a button:hover{
+            background-color: #fe4949c4;
+        }
+    </style>
+</head>
+
+<div>
+    {% include 'navbar.html' %}
+</div>
+
+<div class="container cp_container">
+    <div class="cc_row1">
+        Payment Detail
+    </div>
+    <div class="cp_content">
+        <form action="{% url 'customerGetOrder' %}" method="post">
+            {% csrf_token %}
+
+            <div>
+                <img src="/static/img/debitLogo.png" alt="debit" width="150px">
+            </div>
+            <br>
+            <div style="display: flex;flex-direction: column;gap: 10px;">
+                <input type="text" id="card_number" name="card_number" placeholder="Card Number" required>
+                <div class="exp_date_cvv">
+                    <input type="text" id="expiry_date" name="expiry_date" placeholder="Expiry Date" required>
+                    <input type="text" id="cvv" name="cvv" placeholder="CVV" required>
+                </div>
+                <div class="button_a">
+                    <a href="{% url 'customerViewCart' restaurant_id %}">Cancel</a>
+                    <button type="submit">Confirm</button>
+                </div>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

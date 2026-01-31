@@ -1,0 +1,384 @@
+<!-- riderHomepage.html -->
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <style>
+        .h_line {
+            width: 100%;
+            height: 1px;
+            background-color: #ccc;
+            margin: 0 auto;
+        }
+
+        .rh_content {
+            padding: 75px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .customer_detail,
+        .restaurant_detail {
+            background-color: #ffffff;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            width: 30%;
+            min-height: 315px;
+        }
+
+        .customer_detail img,
+        .restaurant_detail img {
+            border-radius: 50%;
+            object-fit: cover;
+            height: 50px;
+            width: 50px;
+        }
+
+        .order_detail img {
+            object-fit: cover;
+            height: 50px;
+            width: 50px;
+            border-radius: 5px;
+            margin: 2.5px;
+        }
+
+        .order_detail a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .order_detail {
+            width: 30%;
+        }
+
+        .order_item_list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order_item_detail {
+            padding-right: 15px;
+            gap: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .row_1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delivery_fee {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: green;
+            color: #ffffff;
+            border-radius: 5px;
+        }
+
+        .cooking_loading {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+        }
+
+        .loading_bar {
+            display: inline-block;
+            width: 100px;
+            height: 10px;
+            background-color: #FE4A49;
+            animation: loading-bar-animation 3s infinite;
+            border-radius: 30px;
+        }
+
+        .bar {
+            width: 90%;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 3.5px;
+            margin: 7.5px 0px;
+        }
+
+        @keyframes loading-bar-animation {
+            0% {
+                width: 70%;
+            }
+
+            100% {
+                width: 0;
+            }
+        }
+
+        .row_2 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+
+
+        .button_delivery button {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            align-items: center;
+            color: white;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.075s;
+            width: 290px;
+            transition: 0.2s;
+        }
+    </style>
+    <style>
+        .fly_container {
+            /* background-color: #ffffff; */
+            border-radius: 5px;
+            /* box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2); */
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 175px;
+            position: absolute;
+            transform: translate(-50%, 0%);
+            left: 50%;
+            right: 50%;
+            bottom: 7.5%;
+            height: 75px;
+        }
+
+        .fly_container button {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            align-items: center;
+            color: white;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.075s;
+            width: 100px;
+            transition: 0.2s;
+        }
+
+        .fly_container button:hover {
+            background-color: #fe4949c4;
+        }
+    </style>
+</head>
+<div>
+    {% include 'navbar.html' %}
+</div>
+
+<div class="container">
+    <div class="rh_content">
+        {% if total_orders_with_riders > 0 %}
+        <div class="row_1">
+            <div class="restaurant_detail">
+                <img src="{{ orders_with_rider.restaurant.restaurant_logo.url }}" alt="restaurant">
+                <div style="display: flex;flex-direction: column;gap: 15px;">
+                    <div style="display: flex;flex-direction: column;align-items: center;">
+                        <div style="text-transform: none;">
+                            {{ orders_with_rider.restaurant.restaurant_name }}
+                        </div>
+                        <div>
+                            {{ orders_with_rider.restaurant.restaurant_phone_number }}
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <span>
+                            {{ orders_with_rider.restaurant.street1 }}
+                            {{ orders_with_rider.restaurant.street2 }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.restaurant.city }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.restaurant.restaurant_state }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.restaurant.zip_code }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex;flex-direction: column;align-items: center;flex-grow: 1;gap: 5px;">
+                {% if orders_with_rider.order_status == 'Dvy' %}
+                <div style="height: 60px;"></div>
+                <div class="loading_bar"></div>
+                <span style="color: #FE4A49">
+                    Delivery
+                </span>
+                <span style="color: darkblue; ">
+                    <label>Delivery Fee :</label>
+                    RM
+                    {{ orders_with_rider.restaurant.restaurant_delivery_fee }}
+                </span>
+                {% elif orders_with_rider.order_status == 'Dvd' %}
+                <div style="height: 90px;"></div>
+                <div class="bar" style="background-color: green;"></div>
+                <span style="color:green">
+                    Delivered
+                </span>
+                <i class="fas fa-check-circle" style="font-size: 50px;color: green;"></i>
+
+                {% elif orders_with_rider.order_status == 'PR' %}
+                <div style="height: 35px;"></div>
+                <div class="bar"></div>
+                <span style="color: #666666; ">
+                    <label>Delivery Fee :</label>
+                    RM
+                    {{ orders_with_rider.restaurant.restaurant_delivery_fee }}
+                </span>
+                {% endif %}
+            </div>
+            <div class="customer_detail">
+                <img src="{{ orders_with_rider.customer.photo_avatar.url }}" alt="">
+                <div style="display: flex;flex-direction: column;gap: 15px;">
+                    <div style="display: flex;flex-direction: column;align-items: center;">
+                        <div style="text-transform: none;">
+                            {{ orders_with_rider.customer.username }}
+                        </div>
+                        <div>
+                            {{ orders_with_rider.customer.phone_number }}
+                        </div>
+                    </div>
+                    <hr>
+                    <div style="display: flex;flex-direction: column;">
+                        <span>
+                            {{ orders_with_rider.customer.street1 }}
+                            {{ orders_with_rider.customer.street2 }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.customer.city }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.customer.state }}
+                        </span>
+                        <span>
+                            {{ orders_with_rider.customer.zip_code }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="row_2">
+            <div class="order_detail">
+                <div style="margin-bottom: 15px;text-transform: uppercase;font-weight: bold;">
+                    {{ orders_with_rider.order_id }}
+                </div>
+                <div class="order_item_list">
+                    {% for order_item in order_items %}
+                    <div class="order_item_detail">
+                        <img src="{{ order_item.menu.menu_photo.url }}" alt="">
+                        <div style="display: flex;align-items: center;justify-content: space-between;flex-grow: 1;">
+                            <div>
+                                {{ order_item.menu.menu_name }}
+                            </div>
+                            <div>
+                                {{ order_item.quantity_ordered }}x
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h_line"></div>
+                    {% endfor %}
+                </div>
+            </div>
+            <a href=""></a>
+            <div class="button_delivery">
+                {% if orders_with_rider.order_status == 'PR' %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderStatusToDelivery' orders_with_rider.order_id %}"
+                        method="POST">
+                        {% csrf_token %}
+                        <button style="cursor: pointer;" type="submit">Delivery</button>
+                        <i style="margin-left: 10px;color: rgb(255, 187, 0);" class="fas fa-motorcycle"></i>
+                    </form>
+                </div>
+
+                {% elif orders_with_rider.order_status == 'Dvy' %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderStatusToDelivered' orders_with_rider.order_id %}"
+                        method="POST">
+                        {% csrf_token %}
+                        <button style="cursor: pointer;" type="submit">Delivered</button>
+                        <i style="margin-left: 10px;color: green;" class="fas fa-motorcycle"></i>
+                    </form>
+                </div>
+
+                {% elif orders_with_rider.order_status == 'Dvd' %}
+                {% if rider.rider_availability == True %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderAvailableStatusToFalse' %}" method="POST">
+                        {% csrf_token %}
+                        <button class="buttonFly" type="submit">
+                            I'm Busy
+                        </button>
+                        <i style="margin-left: 10px;color: green;" class="fas fa-circle"></i>
+                    </form>
+                </div>
+                {% elif rider.rider_availability == False %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderAvailableStatusToTrue'%}" method="POST">
+                        {% csrf_token %}
+                        <button class="buttonFly" type="submit">
+                            I'm Free
+                        </button>
+                        <i style="margin-left: 10px;color: red;" class="fas fa-circle"></i>
+                    </form>
+                </div>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        {{orders_with_rider.order_id}}
+        <div style="display:flex;align-items: center;justify-content: center;height: 75vh;">
+            <div class="button_delivery">
+                {% if rider.rider_availability == True %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderAvailableStatusToFalse' %}" method="POST">
+                        {% csrf_token %}
+                        <button style="cursor: pointer;" type="submit">I am Busy</button>
+                        <i style="margin-left: 10px;color: green;" class="fas fa-circle"></i>
+                    </form>
+                </div>
+
+                {% elif rider.rider_availability == False %}
+                <div class="fly_container">
+                    <form action="{% url 'riderUpdateOrderAvailableStatusToTrue'%}" method="POST">
+                        {% csrf_token %}
+                        <button style="cursor: pointer;" type="submit">I'm Free</button>
+                        <i style="margin-left: 10px;color: red;" class="fas fa-circle"></i>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

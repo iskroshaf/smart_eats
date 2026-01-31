@@ -1,0 +1,375 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+
+    <style>
+        .orr_container {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .oor_col1 {
+            width: 50%;
+            height: 100%;
+        }
+
+        .oor_col1 img {
+            height: 100vh;
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <style>
+        .oor_col2 {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 125px;
+        }
+
+        .oor_col2 form {
+            border-radius: 15px;
+            /* background-color: #f5f5f5; */
+            display: flex;
+            flex-direction: column;
+            /* width: 375px; */
+            width: 70%;
+            min-width: 375px;
+            padding: 50px;
+
+        }
+
+        .form_info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .oor_input {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        textarea,
+        .oor_input input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .oor_input input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .oor_button {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .oor_button input {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.075s;
+        }
+
+        .oor_button input:hover {
+            background-color: #fe4949c4;
+        }
+    </style>
+
+    <style>
+        .rememberM_ {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            margin: 10px;
+        }
+
+        .rememberM_ a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+            margin-left: 3px;
+        }
+
+        .rememberM_ a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+
+        .rememberM_ input[type="checkbox"] {
+            margin-left: 7.5px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            width: 17.5px;
+            height: 17.5px;
+            border-radius: 30px;
+        }
+
+        .rememberM_ input[type="checkbox"]:checked {
+            background-color: #FE4A49;
+            border: 2px solid #ccc;
+        }
+
+        .oor_sign_in {
+            margin-left: 10px;
+        }
+
+        .oor_sign_in a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+        }
+
+        .oor_sign_in a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+
+        .forgotP_rememberM {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .forgotP_rememberM a {
+            color: #0056b8;
+            text-decoration: none;
+            transition: 0.05s;
+        }
+
+        .forgotP_rememberM a:hover {
+            color: rgba(0, 62, 134, 0.555);
+        }
+    </style>
+
+    <style>
+        .homepage_ {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 1;
+        }
+
+        .homepage_ a {
+            /* text-decoration: none; */
+            font-size: 14px;
+            color: #1f3044bb;
+            /* font-weight: bold; */
+            transition: 0.05s;
+        }
+
+        .homepage_ a:hover {
+            text-decoration: none;
+        }
+
+        .powered_company {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1;
+        }
+
+        .powered_company img {
+            width: 50px;
+        }
+
+        .powered_company span {
+            font-weight: bold;
+            font-size: 12px;
+            color: #66666666;
+        }
+
+        .oor_message_container{
+            height: 150px;
+        }
+
+        .error_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 375px;
+            border-radius: 5px;
+            border: 1px solid #d9534f;
+            background-color: #f2dede;
+            padding: 10px 15px;
+            color: #d9534f;
+        }
+
+        .success_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 400px;
+            border: 1px solid #007c00;
+            background-color: #ceddce;
+            padding: 10px 15px;
+            color: #007c00;
+        }
+
+        .success {
+            margin: 10px;
+        }
+
+        #messages {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+
+</head>
+
+<div class="orr_container">
+    <div class="homepage_">
+        <a href="{% url 'homepage' %}">
+            Homepage
+        </a>
+    </div>
+
+
+
+    <div class="oor_col2">
+        <div class="oor_message_container">
+            {% if messages and page == 'adminRegister' or page == 'adminLogin' %}
+            <ul id="messages" class="messages">
+                {% for message in messages %}
+                <br>
+                <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+                    {% else %}
+                    <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+
+        {% if page == 'adminRegister' %}
+
+        <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form_info">
+                <p style="font-weight: bold; font-size: 18px;">
+                    Register to Admin Smart Eats
+                </p>
+                <p style="color: #6666668a;">
+                    To create the account, please sign up with your username or email address and choose a
+                    password.
+                </p>
+            </div>
+            <div class="oor_input">
+                {{ form.username }}
+                {{ form.email }}
+                {{ form.password1 }}
+                {{ form.password2 }}
+                {{ form.phone_number }}
+            </div>
+            <!-- <div class="rememberM_">
+                <span>I agree to the<a href="">Terms of User</a></span>
+                <input type="checkbox" name="remember_me">
+            </div> -->
+
+            <!-- <div class="oor_sign_in">
+                Already have owner account?
+                <a href="{% url 'adminLogin' %}">Sign in</a>
+            </div> -->
+
+            <div class="oor_button">
+                <input id="submitButton" type="submit" value="Sing Up">
+            </div>
+
+        </form>
+        {% elif page == 'adminLogin' %}
+
+        <form method="POST" action="">
+
+            {% csrf_token %}
+
+            <div class="form_info">
+                <p style="font-weight: bold; font-size: 18px;">
+                    Login to Admin Smart Eats
+                </p>
+                <p style="color: #6666668a;">
+                    To access your account please login with your username address and password.
+                </p>
+            </div>
+
+            <div class="oor_input">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <!-- <div class="forgotP_rememberM">
+                <div class="rememberM_">
+                    <span>Remember Me</span>
+                    <input type="checkbox" name="remember_me">
+                </div>
+                <a href="">Forgot Password?</a>
+            </div> -->
+
+            <!-- <div class="oor_sign_in">
+                Already have owner account?
+                <a href="{% url 'adminRegister' %}">Sign up</a>
+            </div> -->
+
+            <div class="oor_button">
+                <input type="submit" value="Login">
+            </div>
+        </form>
+
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function hideMessageContainer() {
+        var messageContainer = document.getElementById('messages');
+        if (messageContainer) {
+            setTimeout(function () {
+                messageContainer.style.opacity = '0';
+            }, 30000);
+        }
+    }
+    window.onload = hideMessageContainer;
+</script>
+
+<div class="powered_company">
+    <span>
+        Powered by
+    </span>
+    <img src="/static/img/smartEatsLogo2.png" alt="Company Logo">
+</div>
+{% endblock content %}

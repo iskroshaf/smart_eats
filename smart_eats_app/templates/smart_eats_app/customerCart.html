@@ -1,0 +1,472 @@
+<!-- customerCart.html -->
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <style>
+        .cc_row1 {
+            margin: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cc_row2 {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cc_menu_container {
+            background-color: #ffffff;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #666666;
+        }
+
+        .menu_img img {
+            border-radius: 5px;
+            margin: 2.5px;
+            object-fit: cover;
+            height: 100px;
+            width: 100px;
+        }
+
+        .cc_menu_name {
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cc_menu_name span:first-child {
+            width: 250px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .cm_plus_minus {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .cm_plus_minus button {
+            width: 25px;
+            height: 25px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ccc;
+            color: #FE4A49;
+            transition: 0.1s;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            background-color: #ffffff;
+        }
+
+        .cm_plus_minus button:hover {
+
+            border: 1px solid #FE4A49;
+            transform: scale(1.05);
+        }
+
+        .del_button {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: row-reverse;
+            margin-right: 50px;
+        }
+
+        .del_button a {
+            cursor: pointer;
+            transition: 0.1s;
+            color: red;
+        }
+
+        .del_button a:hover {
+            color: rgba(255, 0, 0, 0.5);
+        }
+
+        .cc_total_button {
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 500px;
+            position: absolute;
+            transform: translate(-50%, 0%);
+            left: 50%;
+            right: 50%;
+            bottom: 7.5%;
+            height: 75px;
+        }
+
+        .cc_total_button a,
+        .cc_empty_cart_container a {
+            text-decoration: none;
+            display: flex;
+            height: 40px;
+            background-color: #FE4A49;
+            border-radius: 3px;
+            outline: none;
+            border: none;
+            border-color: white;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            transition: 0.075s;
+            padding: 0px 15px;
+        }
+
+        .cc_total_button a:hover {
+            background-color: #fe4949c4;
+
+        }
+
+        .cc_total {
+            font-size: 14px;
+        }
+
+        .cc_cal_total label {
+            width: 150px;
+        }
+
+        .cc_cal_total span {
+            font-size: 15px;
+        }
+
+        .cc_empty_cart_container {
+            gap: 7.5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+        }
+        
+        .button_proc{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+        }
+        .button_proc a{
+            width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button_proc a:first-child{
+            background-color: #afafaf;
+        }
+
+        .button_proc a:first-child:hover{
+            background-color: #afafafb0;
+        }
+    </style>
+</head>
+
+<div>
+    {% include 'navbar.html' %}
+</div>
+
+<div class="container">
+    <div class="cc_row1">
+        My Cart
+    </div>
+
+    {% if total_quantity > 0 %}
+    <div class="cc_row2">
+        {% for item in cart_items %}
+        <div class="cc_menu_container" id="menu-container-{{ item.menu_id }}">
+            <div class="menu_img">
+                <img src="{{ item.menu_photo }}" alt="menu">
+            </div>
+            <input id="price-display-{{ item.menu_id }}" type="hidden">
+            <div class="cc_menu_name">
+                <span>
+                    {{ item.menu_name }}
+                </span>
+                <span>
+                    RM
+                    {{ item.menu_price|floatformat:2 }}
+                </span>
+                <span>
+                    {{ item.menu_category_name }}
+                </span>
+            </div>
+            <div style="width: 100px;">
+                <div>
+                    RM
+                    <span id="total-display-{{ item.menu_id }}">
+                        {{item.total_price|floatformat:2}}
+                    </span>
+                </div>
+                <div>
+                    x
+                    <span id="quantity-display-{{ item.menu_id }}" style="width: 30px; text-align: center;">
+                        {{ item.quantity }}
+                    </span>
+                </div>
+            </div>
+            <div class="cm_plus_minus">
+                <button class="adjust-quantity" data-menu-id="{{ item.menu_id }}" data-action="decrease">-</button>
+                <button class="adjust-quantity" data-menu-id="{{ item.menu_id }}" data-action="increase">+</button>
+            </div>
+
+            <div class="del_button">
+                <a class="delete-button2" data-menu-id="{{ item.menu_id }}" data-action="delete">
+                    <i style="font-size: 15px;" class="fas fa-trash-alt"></i>
+                </a>
+            </div>
+            <div id="deleteModal" class="modal">
+                <div class="modal_container">
+                    <div>Are you sure you want to remove this cart?</div>
+                    <div class="yes_no_button">
+                        <a class="delete-button" data-menu-id="{{ item.menu_id }}" data-action="delete">
+                            Yes
+                        </a>
+                        <button id="cancelDelete">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cc_total_button" id="cc_total_button">
+        <div class="cc_total">
+            <div class="cc_cal_total">
+                <label>
+                    Total Menu
+                </label>
+                <span id="total-quantity">{{ total_quantity }}</span>
+            </div>
+            <div class="cc_cal_total">
+                <label>
+                    Total Price (RM)
+                </label>
+                <span id="total-all-price">{{ total_all_price|floatformat:2 }}</span>
+            </div>
+        </div>
+        <div class="button_proc">
+            <a href="{% url 'customerMenu' restaurant_id %}">Add Menu</a>
+            <a href="{% url 'customerCartProceed' %}">Proceed</a>
+        </div>
+    </div>
+    {% elif total_quantity == 0 %}
+    <div class="cc_empty_cart_container" id="cc_empty_cart_container">
+        <span>
+            Your Cart is Empty
+        </span>
+        <a style="padding: 0px 25px;" href="{% url 'customerMenu' restaurant_id %}">Add Yours</a>
+    </div>
+    {% endif %}
+</div>
+
+
+<div>
+    <head>
+        <style>
+            .modal {
+                background-color: rgba(0, 0, 0, 0.185);
+            }
+
+            .modal_container {
+                color: #666666;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                font-size: 14px;
+                border-radius: 3px;
+                background-color: rgb(255, 255, 255);
+                width: 400px;
+                padding: 25px;
+                text-align: center;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            }
+
+            .modal_container div {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .yes_no_button button,
+            .yes_no_button input {
+                font-size: 14px;
+                text-decoration: none;
+                border: none;
+                background-color: rgb(255, 75, 75);
+                color: white;
+                padding: 5px 0px;
+                width: 100px;
+                transition: 0.1s;
+                border-radius: 3px;
+            }
+
+            .yes_no_button a{
+                cursor: pointer;
+            }
+
+            .yes_no_button button:hover,
+            .yes_no_button input:hover {
+                background-color: rgba(255, 75, 75, 0.75);
+            }
+
+            @media (max-width: 768px) {
+                .modal_container {
+                    width: 70%;
+                }
+            }
+        </style>
+    </head>
+
+    <script>
+        const deleteButtons = document.querySelectorAll('.delete-button2');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const menu_id = event.target.getAttribute('data-menu-id');
+
+                const menuContainer = button.closest('.cc_menu_container');
+
+                const deleteModal = menuContainer.querySelector('.modal');
+
+                deleteModal.style.display = 'block';
+
+                const cancelDelete = deleteModal.querySelector('#cancelDelete');
+                cancelDelete.addEventListener('click', () => {
+                    deleteModal.style.display = 'none';
+                });
+
+                window.addEventListener('click', (event) => {
+                    if (event.target === deleteModal) {
+                        deleteModal.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+    </script>
+
+</div>
+
+<script>
+    function checkTotalQuantity() {
+        var totalQuantity = parseInt(document.getElementById('total-quantity').textContent);
+
+        if (totalQuantity === 0) {
+            document.getElementById("message").style.display = "block";
+            return false;
+        }
+
+        return true;
+    }
+    document.querySelectorAll('.adjust-quantity')
+        .forEach(function (button) {
+            button.addEventListener('click', function () {
+                var menuId = this.getAttribute('data-menu-id');
+                var action = this.getAttribute('data-action');
+                console.log("Button Clicked")
+                adjustQuantity(menuId, action);
+            });
+        });
+
+    document.querySelectorAll('.delete-button')
+        .forEach(function (button) {
+            button.addEventListener('click', function () {
+                var menuId = this.getAttribute('data-menu-id');
+                var action = this.getAttribute('data-action');
+                console.log("Delete Button Clicked")
+                adjustQuantity(menuId, action);
+            });
+        });
+
+    function adjustQuantity(menuId, action) {
+        var quantityDisplay = document.getElementById('quantity-display-' + menuId);
+        var quantity = parseInt(quantityDisplay.textContent);
+        if (action === 'increase') {
+            quantity++;
+        } else if (action === 'decrease' && quantity > 0) {
+            quantity--;
+        }
+        quantityDisplay.textContent = quantity;
+
+        var menuPriceElement = document.getElementById('price-display-' + menuId);
+        var menuPrice = menuPriceElement.value
+
+        console.log(menuPrice)
+
+        var url = '/customerAddToCart/';
+        var data = {
+            'menuID': menuId,
+            'action': action,
+            'quantityOrder': quantity,
+        };
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken,
+            },
+            body: JSON.stringify(data),
+        })
+            .then(response => response.json())
+            .then(data => {
+                var totalDisplayElement = document.getElementById('total-display-' + menuId);
+                totalDisplayElement.textContent = data.total_price.toFixed(2);
+                // 
+                var totalQuantityElement = document.getElementById('total-quantity');
+                totalQuantityElement.textContent = data.total_quantity;
+
+                var totalAllPriceElement = document.getElementById('total-all-price');
+                totalAllPriceElement.textContent = data.total_all_price.toFixed(2);
+
+                if (action === 'delete') {
+                    var menuContainer = document.getElementById('menu-container-' + menuId);
+                    menuContainer.remove();
+                }
+
+                if (action === 'delete' && data.total_quantity === 0 ) {
+                    var totalContainer = document.getElementById('cc_total_button');
+                    totalContainer.style.display = 'none';
+                }
+
+                if (data.total_quantity === 0) {
+                    var totalContainer = document.getElementById('cc_total_button');
+                    totalContainer.style.display = 'none';
+
+                    location.reload()
+                }
+                else {
+                    var totalContainer = document.getElementById('cc_total_button');
+                    totalContainer.style.display = 'flex';  // or 'block' depending on your styling
+                }
+
+                console.log('Cart updated successfully:', data);
+            })
+            .catch(error => {
+                console.error('Error updating cart:', error);
+            });
+    }
+</script>
+
+{% endblock %}

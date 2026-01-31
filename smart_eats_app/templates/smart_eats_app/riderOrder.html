@@ -1,0 +1,27 @@
+<!-- riderOrder.html -->
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <style>
+
+    </style>
+</head>
+
+<div>
+    <h3>
+        rider order page
+    </h3>
+
+    <div>
+        <form action="{% url 'riderUpdateOrderStatus' order %}" method="POST">
+            {% csrf_token %}
+            <button type="submit">Delivered</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

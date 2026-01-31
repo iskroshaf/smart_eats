@@ -1,0 +1,472 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .h_line {
+            width: 100%;
+            height: 1px;
+            background-color: #ccc;
+            margin: 0 auto;
+            margin-bottom: 50px;
+        }
+
+        .odr_content {
+            flex-grow: 1;
+            display: flex;
+            height: 100%;
+        }
+
+        .odr_topbar {
+            height: 7.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .odr_topbar a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #666666;
+            transition: 0.2s;
+        }
+
+        .odr_topbar a:hover {
+            color: #FF0000;
+        }
+
+        .ommi_title a {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .odr_topbar a:hover {
+            color: #666666;
+        }
+
+        .odr_main_content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 80%;
+            border-radius: 5px;
+            gap: 25px;
+        }
+
+        .opmi_insc {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 50px;
+            width: 70%
+        }
+
+        .odr_form {
+            background-color: #ffffff;
+            border-radius: 5px;
+            padding: 50px;
+            /* box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2); */
+            width: 100%;
+        }
+
+        .odr_form form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .odr_form textarea,
+        .odr_form select,
+        .odr_form input {
+            border-radius: 3px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .odr_form textarea:focus,
+        .odr_form select:focus,
+        .odr_form input:focus {
+            outline: 1px solid #FE4A49;
+            border: 1px solid #FE4A49;
+        }
+
+        .oor_input_image {
+            font-size: 14px;
+            color: #666666;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            justify-content: space-between;
+            border-radius: 3px;
+        }
+
+        .oor_label_input {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .oor_label_input input {
+            display: none;
+        }
+
+        .oor_label_input label {
+
+            text-align: center;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            margin: 10px 0px;
+            transition: 0.2s;
+            background-color: #cccccc49;
+            width: 100px;
+        }
+
+        .oor_label_input label:hover {
+            background-color: #cccccc9a;
+        }
+
+        .oor_input_image input {
+            border: none;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .oor_input_image img {
+            border-radius: 5px;
+            width: 175px;
+            max-height: 125px;
+            min-height: 125px;
+            object-fit: cover;
+        }
+
+
+        .oor_button {
+            margin-top: 10px;
+            font-size: 14px;
+            display: flex;
+            flex-grow: 1;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .oor_button input {
+            background-color: #FE4A49;
+            border-radius: 3px;
+            padding: 10px;
+            border: none;
+            color: white;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_button a {
+            background-color: #cccccc9a;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 3px;
+            padding: 10px;
+            color: #666666;
+            flex-grow: 1;
+            /* margin-top: 25px; */
+            transition: 0.2s;
+        }
+
+        .oor_button a:hover {
+            background-color: #cccccc49;
+        }
+
+        .oor_button input:hover {
+            background-color: #fe4949c4;
+        }
+
+        .oor_button input:active {
+            border: none;
+            outline: none;
+        }
+
+        .list_category {
+            display: flex;
+            gap: 15px;
+        }
+
+        .category_m {
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #666666;
+            padding: 10px;
+            width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 5px;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ccc;
+        }
+
+        .category_m i {
+            cursor: pointer;
+            color: red;
+        }
+
+        .category_m i:hover {
+            color: rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<div class="odr_container">
+    {% include 'sidebar.html' %}
+    <div class="container">
+        <div class="odr_topbar">
+            <span class="ommi_title">
+                <a href="">
+                    Add Menu Category
+                </a>
+            </span>
+            <div class="odr_topbar_link">
+                <a href="{% url 'ownerListRestaurant' %}">My restaurant</a>
+            </div>
+        </div>
+
+        <div style="height: 75px;">
+            {% if messages and page == 'ownerAddMenuCategory' %}
+            <ul id="messages" class="messages">
+                {% for message in messages %}
+                <br>
+                <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+                    {% else %}
+                    <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        <div class="odr_main_content">
+            <div style="height: 100px;">
+                <div class="list_category">
+                    {% for menu_category in menu_categories %}
+                    
+                    <div class="category_m">
+                        {{ menu_category.menu_category_name }}
+                        <div id="deleteModal" class="modal">
+                            <div class="modal_container">
+                                <div>Are you sure you want to delete this category?</div>
+                                <div class="yes_no_button">
+                                    <form
+                                        action="{% url 'ownerDeleteMenuCategory' restaurant.restaurant_id menu_category.menu_category_id %}"
+                                        method="POST">
+                                        {% csrf_token %}
+                                        <input type="submit" value="Delete">
+                                    </form>
+                                    <button id="cancelDelete">No</button>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="deleteButton" data-category-id="{{ menu_category.menu_category_id }}"><i
+                                style="font-size: 15px;" class="fas fa-times"></i>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="odr_form">
+                <div class="opmi_insc">
+                    Edit your menu.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                    incididunt ut labore et dolore magna aliqua.
+                </div>
+                <form method="POST" action="{% url 'ownerAddMenuCategory' restaurant_id %}"
+                    enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {{ form.menu_category_name }}
+
+                    <div class="oor_button">
+                        <!-- <a href="{% url 'ownerManageMenuItem' restaurant_id %}">Cancel</a> -->
+                        <input type="submit" value="Add">
+                    </div>
+                </form>
+            </div>
+            <div style="height: 175px;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+
+    <head>
+        <style>
+            .errorlist li {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+            }
+
+            .messages {
+                font-size: 14px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .messages {
+                display: flex;
+                justify-content: center;
+            }
+
+            .error_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #d9534f;
+                background-color: #f2dede;
+                padding: 10px 15px;
+                color: #d9534f;
+            }
+
+            .success_message {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                border-radius: 5px;
+                min-width: 350px;
+                border: 1px solid #007c00;
+                background-color: #ceddce;
+                padding: 10px 15px;
+                color: #007c00;
+            }
+
+            .success {
+                margin: 10px;
+            }
+
+            #messages {
+                transition: opacity 0.5s ease-in-out;
+            }
+        </style>
+    </head>
+
+    <script>
+        function hideMessageContainer() {
+            var messageContainer = document.getElementById('messages');
+            if (messageContainer) {
+                setTimeout(function () {
+                    messageContainer.style.opacity = '0';
+                    setTimeout(function () {
+                        messageContainer.style.display = 'none';
+                    }, 1000);
+                }, 7500);
+            }
+        }
+
+        window.onload = hideMessageContainer;
+    </script>
+</div>
+
+<div>
+    <head>
+        <style>
+            .modal {
+                background-color: rgba(0, 0, 0, 0.185);
+            }
+
+            .modal_container {
+                color: #666666;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                font-size: 14px;
+                border-radius: 3px;
+                background-color: rgb(255, 255, 255);
+                width: 400px;
+                padding: 25px;
+                text-align: center;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+            }
+
+            .modal_container div {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .yes_no_button button,
+            .yes_no_button input {
+                font-size: 14px;
+                text-decoration: none;
+                border: none;
+                background-color: rgb(255, 75, 75);
+                color: white;
+                padding: 5px 0px;
+                width: 100px;
+                transition: 0.1s;
+                border-radius: 3px;
+            }
+
+            .yes_no_button button:hover,
+            .yes_no_button input:hover {
+                background-color: rgba(255, 75, 75, 0.75);
+            }
+
+            @media (max-width: 768px) {
+                .modal_container {
+                    width: 70%;
+                }
+            }
+        </style>
+    </head>
+
+    <script>
+        const deleteButtons = document.querySelectorAll('.deleteButton');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const menu_category_id = event.target.getAttribute('data-category-id');
+
+                const menuContainer = button.closest('.category_m');
+
+                const deleteModal = menuContainer.querySelector('.modal');
+
+                deleteModal.style.display = 'block';
+
+                const cancelDelete = deleteModal.querySelector('#cancelDelete');
+                cancelDelete.addEventListener('click', () => {
+                    deleteModal.style.display = 'none';
+                });
+
+                window.addEventListener('click', (event) => {
+                    if (event.target === deleteModal) {
+                        deleteModal.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+    </script>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,210 @@
+<!-- sidebar.html -->
+{% block content %}
+
+<head>
+    <style>
+        .odr_container {
+            display: flex;
+            background-color: #f5f5f5;
+            height: 100vh;
+        }
+
+        .ord_sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            height: 100%;
+            width: 350px;
+        }
+
+        .ord_avatar {
+            border-radius: 0px 10px 10px 0px;
+            background-color: #ffffff;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ord_avatar span {
+            font-weight: bold;
+            font-size: 12px;
+            color: #666666;
+            text-transform: uppercase;
+            /* color: #FF0000; */
+        }
+
+        .ord_avatar img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .ord_link {
+            border-radius: 0px 10px 10px 0px;
+            padding: 15px 0px;
+            background-color: #ffffff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ord_link a {
+            border: 3px solid white;
+            padding: 0px 25px;
+            height: 50px;
+            text-decoration: none;
+            color: #666666;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            transition: 0.1s;
+            justify-content: space-between;
+            /* font-weight: bold; */
+            /* text-transform: uppercase; */
+        }
+
+        .odr_icon_noti {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ord_link a:hover {
+            border-right: 3px solid #FF0000;
+            color: #FF0000;
+        }
+
+        .odr_noti {
+            color: #FF0000;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+            background-color: #f5f5f5;
+        }
+
+        .odr_icon_noti img {
+            width: 18px;
+            opacity: 65%;
+        }
+    </style>
+</head>
+
+<div class="ord_sidebar">
+    <div class="ord_avatar">
+        <img src="{{ restaurant.restaurant_logo.url }}" alt="test">
+        <span>
+            {{ restaurant.restaurant_name }}
+        </span>
+        <span>
+            ID : {{ restaurant.restaurant_id }}
+        </span>
+        <!-- <span>
+            Owner : {{ restaurant.owner }}
+        </span> -->
+    </div>
+    <div class="ord_link">
+        <div>
+            <a href="{% url 'ownerDashboardRestaurant' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/dashboard.png" alt="">
+                    Dashboard
+                </div>
+            </a>
+
+            <a href="{% url 'ownerManageMenuItem' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/bell.png" alt="">
+                    Menu
+                </div>
+            </a>
+
+            <a href="{% url 'ownerAddMenuItem' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/addMenu.png" alt="">
+                    Add Menu
+                </div>
+            </a>
+            <a href="{% url 'ownerAddMenuCategory' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/category.png" alt="">
+                    Menu Category
+                </div>
+            </a>
+            <a href="{% url 'ownerManageRestaurant' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/restaurant.png" alt="">
+                    Restaurant
+                </div>
+            </a>
+            <a href="{% url 'ownerRestaurantAddress' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/addressRestaurant.png" alt="">
+                    Restaurant Address
+                </div>
+            </a>
+            <a href="{% url 'ownerRestaurantSchedule' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/restaurantSchedule.png" alt="">
+                    Restaurant Schedule
+                </div>
+            </a>
+            <a href="{% url 'ownerManageOrder' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/order.png" alt="">
+                    Order
+                </div>
+                {% if total_orders > 0 %}
+                <span class="odr_noti">{{ total_orders }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'ownerOrderHistory' pk=restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/file.png" alt="">
+                    Order History
+                </div>
+            </a>
+            <a href="{% url 'ownerManageFeedback' restaurant.restaurant_id %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/feedback.png" alt="">
+                    Feedback
+                </div>
+            </a>
+            <!-- <a href="">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/tag.png" alt="">
+                    Discount
+                </div>
+            </a> -->
+        </div>
+
+
+        <div>
+            <a href="{% url 'userProfile' %}">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/user.png" alt="">
+                    Profile
+                </div>
+            </a>
+            <a class="nav-link" type="button" id="logoutButton">
+                <div class="odr_icon_noti">
+                    <img src="/static/img/logout.png" alt="">
+                    Logout
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% include 'smart_eats_app/logoutConfirmation.html' %}

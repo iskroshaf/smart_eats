@@ -1,0 +1,376 @@
+<!-- ownerListRestaurant.html -->
+{% extends 'main.html' %}
+
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .olr_main_container {
+            color: #666666;
+            display: flex;
+            background-color: #f5f5f5;
+            height: 100vh;
+        }
+
+        .olr_container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }
+
+        .olr_navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .olr_navbar_link_but {
+            display: flex;
+            align-items: center;
+            gap: 17.5px;
+        }
+
+        .olr_navbar_link_but a {
+            font-size: 14px;
+            text-decoration: none;
+            color: #666666;
+            transition: 0, 2s;
+        }
+
+        .olr_navbar_link_but a:first-child {
+            text-align: center;
+            background-color: #FE4A49;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 5px 20px;
+            border-radius: 3px;
+        }
+
+        .olr_navbar_link_but a:first-child:hover {
+            background-color: rgba(255, 0, 0, 0.5);
+        }
+
+        #logoutButton:hover {
+            color: #FE4A49;
+        }
+
+        .olr_navbar span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .olr_content {
+            display: flex;
+            height: 90%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .olr_reg_instruction {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+            gap: 15px;
+        }
+
+        .olr_reg_instruction a {
+            text-align: center;
+            width: 100px;
+            background-color: #FE4A49;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 5px 0px;
+            border-radius: 3px;
+        }
+
+        .olr_reg_instruction a:hover {
+            background-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .olr_list_restaurant {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+
+        .olr_list_restaurant a {
+            text-decoration: none;
+            color: #666666;
+        }
+
+        .olr_list_restaurant a:hover {
+            transform: scale(0.985);
+            /* Adjust the scale factor as needed */
+            transition: transform 0.1s ease-in-out;
+            /* Add a smooth transition effect */
+        }
+
+        .olr_restaurant {
+            padding: 1px;
+            width: 350px;
+            border-radius: 15px;
+            background-color: #ffffff;
+            box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
+
+            /* box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2); */
+        }
+
+        .olr_restaurant_img {
+            display: flex;
+            justify-content: center;
+            height: 200px;
+            overflow: hidden;
+            padding: 25px;
+        }
+
+        .olr_restaurant_img img {
+            border-radius: 15px 15px 0px 0px;
+            object-fit: cover;
+            width: 50%;
+            border-radius: 50%;
+        }
+
+        .olr_restaurant_info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        .olr_restaurant_name span {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .olr_rating_type {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    </style>
+    <style>
+        .powered_company {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1;
+        }
+
+        .powered_company img {
+            width: 50px;
+        }
+
+        .powered_company span {
+            font-weight: bold;
+            font-size: 12px;
+            color: #66666666;
+        }
+
+        .messages {
+            position: absolute;
+            top: 75px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .error_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 375px;
+            border-radius: 5px;
+            border: 1px solid #d9534f;
+            background-color: #f2dede;
+            padding: 10px 15px;
+            color: #d9534f;
+        }
+
+        .success_message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 5px;
+            min-width: 400px;
+            border: 1px solid #007c00;
+            background-color: #ceddce;
+            padding: 10px 15px;
+            color: #007c00;
+        }
+
+        .success {
+            margin: 10px;
+        }
+
+        #messages {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<div class="olr_main_container">
+
+    {% if total_restaurants_alls == 0 %}
+    <div class="container olr_container">
+
+        <div class="olr_navbar">
+            <span>
+                Your Restaurant
+            </span>
+            <div class="">
+                <a type="button" id="logoutButton">Logout</a>
+                {% include 'smart_eats_app/logoutConfirmation.html' %}
+            </div>
+        </div>
+        {% if messages and page == 'ownerListRestaurant' %}
+        <ul id="messages" class="messages">
+            {% for message in messages %}
+            <br>
+            <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+                {% if message.tags == 'error' %}
+                <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+                {% else %}
+                <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="olr_content">
+            <div class="olr_reg_instruction">
+                <span>
+                    You don't have any registered or approved restaurant account.
+                </span>
+                <a href="{% url 'restaurantRegister' %}">Register</a>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+
+    <div class="container olr_container">
+        <div class="olr_navbar">
+            <span>
+                My Restaurant
+            </span>
+            <div class="olr_navbar_link_but">
+                <a href="{% url 'restaurantRegister' %}">Register</a>
+                <a type="button" id="logoutButton">Logout</a>
+            </div>
+        </div>
+        <div class="oor_message_container">
+            {% if messages and page == 'ownerListRestaurant' %}
+            <ul id="messages" class="messages">
+                {% for message in messages %}
+                <br>
+                <div class="{% if message.tags == 'error' %}error_message{% else %}success_message{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <i style="font-size: 20px;" class="fas fa-exclamation-triangle"></i> {{ message }}
+                    {% else %}
+                    <i style="font-size: 20px;" class="fas fa-check-circle"></i> {{ message }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        <div class="olr_content">
+            <div class="olr_list_restaurant">
+                {% for restaurants_all in restaurants_alls %}
+                {% if restaurants_all.restaurant_status == 'P' %}
+                <a href="" style="opacity: 65%;" >
+                    <div class="olr_restaurant">
+                        <div class="olr_restaurant_img">
+                            <img src="{{ restaurants_all.restaurant_logo.url }}" alt="restaurant logo">
+                        </div>
+                        <div class="olr_restaurant_info">
+                            <div class="olr_pending_label">
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            </div>
+                            <div class="olr_restaurant_name">
+                                <span>
+                                    {{ restaurants_all.restaurant_name }}
+                                </span>
+                            </div>
+                            <div class="olr_rating_type">
+                                <span style="display: flex; align-items: center; gap: 7.5px;">
+                                    <i class="fas fa-utensils"></i>
+                                    {{ restaurants_all.restaurant_cuisine_type }}
+                                </span>
+                                <span style="display: flex; align-items: center; gap: 7.5px;">
+                                    <i style="color: #FE4A49;" class="fas fa-fire"></i>
+                                    {{ restaurants_all.restaurant_rating }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% elif restaurants_all.restaurant_status == 'A' %}
+                <a href="{% url 'ownerDashboardRestaurant' restaurants_all.restaurant_id %}">
+                    <div class="olr_restaurant">
+                        <div class="olr_restaurant_img">
+                            <img src="{{ restaurants_all.restaurant_logo.url }}" alt="restaurant logo">
+                        </div>
+                        <div class="olr_restaurant_info">
+                            <div class="olr_active_label">
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <div class="olr_restaurant_name">
+                                <span>
+                                    {{ restaurants_all.restaurant_name }}
+                                </span>
+                            </div>
+                            
+                            <div class="olr_rating_type">
+                                <span style="display: flex; align-items: center; gap: 7.5px;">
+                                    <i class="fas fa-utensils"></i>
+                                    {{ restaurants_all.restaurant_cuisine_type }}
+                                </span>
+                                <span style="display: flex; align-items: center; gap: 7.5px;">
+                                    <i style="color: #FE4A49;" class="fas fa-fire"></i>
+                                    {{ restaurants_all.restaurant_rating }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    {% endif %}
+</div>
+
+{% include 'smart_eats_app/logoutConfirmation.html' %}
+
+<script>
+    function hideMessageContainer() {
+        var messageContainer = document.getElementById('messages');
+        if (messageContainer) {
+            setTimeout(function () {
+                messageContainer.style.opacity = '0';
+            }, 3000);
+        }
+    }
+    window.onload = hideMessageContainer;
+</script>
+
+<div class="powered_company">
+    <span>
+        Powered by
+    </span>
+    <img src="/static/img/smartEatsLogo2.png" alt="Company Logo">
+</div>
+
+{% endblock content %}
